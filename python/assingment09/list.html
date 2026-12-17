@@ -1,0 +1,116 @@
+
+<!-- ======================================================
+     Assignment 9: Notice Board Page in Django
+     File: notices/templates/notices/notice_list.html
+     ====================================================== -->
+
+<!-- AIM:
+     To display college notices using HTML
+     and Django Template Language.
+-->
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <!-- Title displayed in the browser tab. -->
+
+    <title>Notice Board</title>
+
+</head>
+
+<body>
+
+    <!-- Main heading of the notice board. -->
+
+    <h1>AMI Pune Notice Board</h1>
+
+
+    <!-- Create a table with visible borders
+         and spacing inside the cells. -->
+
+    <table border="1" cellpadding="6">
+
+        <!-- Table header row. -->
+
+        <tr>
+
+            <th>Date</th>
+
+            <th>Category</th>
+
+            <th>Title</th>
+
+        </tr>
+
+
+        <!-- Django template for loop.
+             The notices variable comes from views.py.
+
+             Each individual notice is represented
+             by the variable n.
+        -->
+
+        {% for n in notices %}
+
+        <tr>
+
+            <!-- Display the posted date.
+                 The date filter converts the date
+                 into DD-MM-YYYY format.
+            -->
+
+            <td>{{ n.posted_on|date:"d-m-Y" }}</td>
+
+
+            <!-- Display the notice category. -->
+
+            <td>{{ n.category }}</td>
+
+
+            <!-- Display the notice title. -->
+
+            <td>{{ n.title }}</td>
+
+        </tr>
+
+
+        <!-- The empty block executes when
+             there are no notices in the database.
+        -->
+
+        {% empty %}
+
+        <tr>
+
+            <!-- colspan="3" combines all three columns
+                 into a single table cell.
+            -->
+
+            <td colspan="3">No notices yet.</td>
+
+        </tr>
+
+
+        <!-- End of the Django template loop. -->
+
+        {% endfor %}
+
+    </table>
+
+
+    <!-- The length filter returns the total
+         number of notices.
+    -->
+
+    <p>Total notices: {{ notices|length }}</p>
+
+</body>
+
+</html>
+
+<!-- ======================================================
+     END OF notice_list.html
+     ====================================================== -->
